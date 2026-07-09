@@ -1,0 +1,87 @@
+"""services/gemini_service.py - Google Gemini API integration (Phase 4)"""
+import os
+import json
+import logging
+import google.generativeai as genai
+
+logger = logging.getLogger(__name__)
+
+
+def generate_interview_questions(resume_text: str, skills: list) -> dict:
+    """Call Gemini to generate interview questions. Implemented in Phase 4."""
+    raise NotImplementedError("Gemini service — implemented in Phase 4")
+
+
+def generate_summary(resume_text: str) -> str:
+    """Call Gemini to generate a resume summary. Implemented in Phase 4."""
+    raise NotImplementedError("Gemini service — implemented in Phase 4")
+
+
+def analyze_resume_details(resume_data: dict) -> dict:
+    """
+    Send the parsed resume JSON data to Gemini to get a structured analysis.
+    Never send the raw PDF/DOCX or full text.
+    """
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise ValueError("GEMINI_API_KEY is not set in the environment variables.")
+    
+    # Configure safety
+    genai.configure(api_key=key)
+
+    # Clean the input dictionary to only structured parsed data
+    clean_data = {
+        "candidate_name": resume_data.get("candidate_name", ""),
+        "summary": resume_data.get("summary", ""),
+        "education": resume_data.get("education", []),
+        "experience": resume_data.get("experience", []),
+        "projects": resume_data.get("projects", []),
+        "technical_skills": resume_data.get("technical_skills", {}),
+        "soft_skills": resume_data.get("soft_skills", []),
+        "languages": resume_data.get("languages", [])
+    }
+    
+    prompt = (
+        "You are an expert recruitment assistant. Analyze the parsed resume JSON:\n"
+        f"```json\n{json.dumps(clean_data, indent=2)}\n```\n\n"
+        "Provide a comprehensive structured analysis. You MUST return ONLY a JSON object conforming exactly to this schema:\n"
+        "{\n"
+        "  \"overall_score\": integer (1 to 100),\n"
+        "  \"ats_score\": integer (1 to 100),\n"
+        "  \"strengths\": list of strings,\n"
+        "  \"weaknesses\": list of strings,\n"
+        "  \"missing_skills\": list of strings (gaps/missing skills matching their candidate level/goals),\n"
+        "  \"recommended_roles\": list of strings,\n"
+        "  \"experience_level\": string (e.g., 'Entry', 'Mid-Level', 'Senior', 'Lead'),\n"
+        "  \"technical_level\": string (e.g., 'Beginner', 'Intermediate', 'Expert', 'Advanced'),\n"
+        "  \"communication_level\": string (e.g., 'Basic', 'Good', 'Professional', 'Excellent'),\n"
+        "  \"summary\": string (concise 2-3 sentence AI summary of candidate strengths)\n"
+        "}"
+    )
+
+    try:
+        model = genai.GenerativeModel("gemini-2.5-flash")
+        response = model.generate_content(
+            prompt,
+            generation_config={"response_mime_type": "application/json"}
+        )
+        text = response.text.strip()
+        result = json.loads(text)
+        
+        # Enforce all required keys and correct data types
+        validated = {
+            "overall_score": int(result.get("overall_score") if result.get("overall_score") is not None else 70),
+            "ats_score": int(result.get("ats_score") if result.get("ats_score") is not None else 70),
+            "strengths": list(result.get("strengths") if result.get("strengths") is not None else []),
+            "weaknesses": list(result.get("weaknesses") if result.get("weaknesses") is not None else []),
+            "missing_skills": list(result.get("missing_skills") if result.get("missing_skills") is not None else []),
+            "recommended_roles": list(result.get("recommended_roles") if result.get("recommended_roles") is not None else []),
+            "experience_level": str(result.get("experience_level") if result.get("experience_level") is not None else "Unknown"),
+            "technical_level": str(result.get("technical_level") if result.get("technical_level") is not None else "Unknown"),
+            "communication_level": str(result.get("communication_level") if result.get("communication_level") is not None else "Unknown"),
+            "summary": str(result.get("summary") if result.get("summary") is not None else "")
+        }
+        return validated
+    except Exception as e:
+        logger.error(f"[GEMINI_SERVICE] Gemini API call or response parsing failed: {e}")
+        raise

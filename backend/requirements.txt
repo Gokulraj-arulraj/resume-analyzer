@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# resume-analyzer backend — Python dependencies
+# Install: pip install -r requirements.txt
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Flask & extensions
+flask==3.0.3
+flask-cors==4.0.1
+Werkzeug==3.0.3
+
+# MongoDB — pymongo[srv] required for Atlas mongodb+srv:// connection strings
+pymongo[srv]==4.7.2
+
+# Environment variables
+python-dotenv==1.0.1
+
+# File parsing
+PyMuPDF==1.24.5
+python-docx==1.1.2
+
+# NLP (local extraction — no API required)
+spacy==3.7.5
+# After install, download the model:
+#   python -m spacy download en_core_web_sm
+
+# Production WSGI server
+gunicorn==22.0.0
+
+# ── Future phases (install now, use later) ────────────────────────────────────
+# Phase 3 — AI scoring
+google-genai==1.16.0
+sentence-transformers==3.0.1
+scikit-learn==1.5.0
+
+# Phase 5 — Report generation
+reportlab==4.2.2

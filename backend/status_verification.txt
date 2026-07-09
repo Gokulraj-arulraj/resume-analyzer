@@ -1,0 +1,326 @@
+============================================================
+FILE: Simple Professional CV Resume.pdf
+============================================================
+Candidate Name: 'Venkatarajaa V'
+Phone:          '+91 7540095419'
+
+EDUCATION:
+  Entry 0:
+    Degree:         'Bachelor of Technology'
+    Field of Study: ''
+    Institution:    'Sri Manakula Vinayager Engineering College'
+    Location:       ''
+    Board:          ''
+    CGPA:           '8.5/10'
+    Percentage:     ''
+    Start Year:     '2022'
+    End Year:       '2026'
+  Entry 1:
+    Degree:         'High School/Secondary'
+    Field of Study: ''
+    Institution:    'Petit Seminaire Higher Secondary School'
+    Location:       ''
+    Board:          'SSLC'
+    CGPA:           ''
+    Percentage:     ''
+    Start Year:     ''
+    End Year:       ''
+  Entry 2:
+    Degree:         'High School/Secondary'
+    Field of Study: ''
+    Institution:    'Petit Seminaire Higher Secondary School'
+    Location:       ''
+    Board:          ''
+    CGPA:           ''
+    Percentage:     ''
+    Start Year:     ''
+    End Year:       ''
+
+EXPERIENCE:
+  Entry 0:
+    Job Title:       'Fresher'
+    Company:         'Fresher'
+    Employment Type: 'N/A'
+    Location:        ''
+    Start Date:      'N/A'
+    End Date:        'N/A'
+    Duration:        'N/A'
+    Techs:           []
+
+PROJECTS:
+  Entry 0:
+    Title:           'Patient Registration and Onboarding'
+    Year:            'N/A'
+    Techs:           []
+  Entry 1:
+    Title:           'Student Registration'
+    Year:            'N/A'
+    Techs:           []
+  Entry 2:
+    Title:           'Fire Detection System'
+    Year:            'N/A'
+    Techs:           []
+
+CERTIFICATIONS:
+  Entry 0:
+    Name:            'PEGA Certified System Architect (PCSA 24'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 1:
+    Name:            'NPTEL- Database Management Systems'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 2:
+    Name:            'NPTEL- Joy Of Python'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+
+
+
+============================================================
+FILE: Gokulraj.pdf
+============================================================
+Candidate Name: 'Gokulraj A'
+Phone:          '+91 9597476473'
+
+EDUCATION:
+  Entry 0:
+    Degree:         'Bachelor of Technology'
+    Field of Study: ''
+    Institution:    'Sri Manakula Vinayagar Engineering College, Puducherry'
+    Location:       'Puducherry'
+    Board:          ''
+    CGPA:           '7.57/10'
+    Percentage:     ''
+    Start Year:     ''
+    End Year:       '2026'
+
+EXPERIENCE:
+  Entry 0:
+    Job Title:       'Fresher'
+    Company:         'Fresher'
+    Employment Type: 'N/A'
+    Location:        ''
+    Start Date:      'N/A'
+    End Date:        'N/A'
+    Duration:        'N/A'
+    Techs:           []
+
+PROJECTS:
+  Entry 0:
+    Title:           'Qubek E-Commerce Website'
+    Year:            '2024'
+    Techs:           ['Wordpress', 'Woocommerce']
+  Entry 1:
+    Title:           'Question Paper Generator using LLM (Gemini Pro)'
+    Year:            '2026'
+    Techs:           ['Python', 'Mongodb', 'Gemini Api']
+
+CERTIFICATIONS:
+  Entry 0:
+    Name:            'Data Science'
+    Issuer:          'Boston Institute of Analytics (Ongoing'
+    Issue Date:      'May 2026 – Present'
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 1:
+    Name:            'NumPy, Pandas, statistics, and data visualization.'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+
+
+
+============================================================
+FILE: Gokulraj.docx
+============================================================
+Candidate Name: 'Gokulraj A'
+Phone:          '+91 9597476473'
+
+EDUCATION:
+  Entry 0:
+    Degree:         'Bachelor of Technology'
+    Field of Study: ''
+    Institution:    'Sri Manakula Vinayagar Engineering College, Puducherry'
+    Location:       'Puducherry'
+    Board:          ''
+    CGPA:           '7.57/10'
+    Percentage:     ''
+    Start Year:     ''
+    End Year:       '2026'
+
+EXPERIENCE:
+  Entry 0:
+    Job Title:       'Fresher'
+    Company:         'Fresher'
+    Employment Type: 'N/A'
+    Location:        ''
+    Start Date:      'N/A'
+    End Date:        'N/A'
+    Duration:        'N/A'
+    Techs:           []
+
+PROJECTS:
+  Entry 0:
+    Title:           'Qubek E-Commerce Website'
+    Year:            '2024'
+    Techs:           ['Wordpress', 'Woocommerce']
+  Entry 1:
+    Title:           'Question Paper Generator using LLM (Gemini Pro)'
+    Year:            '2026'
+    Techs:           ['Python', 'Mongodb', 'Gemini Api', 'Mongodb Academic']
+
+CERTIFICATIONS:
+  Entry 0:
+    Name:            'Data Science'
+    Issuer:          'Boston Institute of Analytics (Ongoing'
+    Issue Date:      'May 2026 – Present'
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 1:
+    Name:            'Pursuing a comprehensive 4-month Data Science Engineering certification, covering Python programming, SQL, Excel, data structures, NumPy, Pandas, statistics, and data visualization.'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 2:
+    Name:            'Successfully completed the first month of the curriculum, including Advanced Excel, SQL querying, Python fundamentals, loops, functions, error handling, lists, tuples, dictionaries, sets, NumPy, Pandas, and statistical analysis.'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 3:
+    Name:            'Developing practical skills in data preprocessing, exploratory data analysis (EDA), statistical modeling, and Python-based data manipulation through hands-on exercises and real-world datasets.'
+    Issuer:          ''
+    Issue Date:      ''
+    Expiry Date:     ''
+    Credential ID:   ''
+
+
+
+============================================================
+FILE: Kailasanathan_Resume_Final.pdf
+============================================================
+Candidate Name: 'Kailasanathan R'
+Phone:          '+91 9677586576'
+
+EDUCATION:
+  Entry 0:
+    Degree:         'Bachelor of Technology'
+    Field of Study: ''
+    Institution:    'Sri Manakula Vinayagar Engineering College, Puducherry'
+    Location:       'Puducherry'
+    Board:          ''
+    CGPA:           '8.82/10'
+    Percentage:     ''
+    Start Year:     ''
+    End Year:       '2026'
+
+EXPERIENCE:
+  Entry 0:
+    Job Title:       'Web Development Intern'
+    Company:         'Cognifyz Technologies'
+    Employment Type: 'Internship'
+    Location:        'Remote'
+    Start Date:      'Jan 2025'
+    End Date:        'Feb 2025'
+    Duration:        '2 months'
+    Techs:           ['Javascript', 'Trello', 'Slack', 'Wordpress', 'Woocommerce']
+
+PROJECTS:
+  Entry 0:
+    Title:           'Qubek E-Commerce Website'
+    Year:            '2024'
+    Techs:           ['Wordpress', 'Woocommerce', 'Elementor']
+  Entry 1:
+    Title:           'AI Companion'
+    Year:            '2025'
+    Techs:           ['Python', 'Speech-Based Virtual Interaction System']
+  Entry 2:
+    Title:           'SheRise'
+    Year:            '2025'
+    Techs:           ['Typescript', 'CSS', 'React', 'Tailwind', 'Vite', 'Women’S Safety Web App']
+  Entry 3:
+    Title:           'Weather Application'
+    Year:            '2024'
+    Techs:           ['React', 'Rest Api']
+  Entry 4:
+    Title:           'Amazon Clone / Tic-Tac-Toe'
+    Year:            '2023'
+    Techs:           ['Java', 'Html5', 'Css3 / Java']
+
+CERTIFICATIONS:
+  Entry 0:
+    Name:            'Front-End Web Developer'
+    Issuer:          'Infosys Springboard'
+    Issue Date:      'March 2025'
+    Expiry Date:     ''
+    Credential ID:   ''
+
+
+
+============================================================
+FILE: Kailasanathan_Resume.docx
+============================================================
+Candidate Name: 'Kailasanathan R'
+Phone:          '+91 9677586576'
+
+EDUCATION:
+  Entry 0:
+    Degree:         'Bachelor of Technology'
+    Field of Study: ''
+    Institution:    'Sri Manakula Vinayagar Engineering College, Puducherry'
+    Location:       'Puducherry'
+    Board:          ''
+    CGPA:           '8.82/10'
+    Percentage:     ''
+    Start Year:     ''
+    End Year:       '2026'
+
+EXPERIENCE:
+  Entry 0:
+    Job Title:       'Web Development Intern'
+    Company:         'Cognifyz Technologies'
+    Employment Type: 'Internship'
+    Location:        ''
+    Start Date:      'Jan 2025'
+    End Date:        'Feb 2025'
+    Duration:        '2 months'
+    Techs:           ['Javascript', 'Trello', 'Slack', 'Wordpress', 'Woocommerce']
+
+PROJECTS:
+  Entry 0:
+    Title:           'Qubek E-Commerce Website'
+    Year:            '2024'
+    Techs:           ['Wordpress', 'Woocommerce', 'Elementor']
+  Entry 1:
+    Title:           'Weather Application'
+    Year:            '2024'
+    Techs:           ['React', 'Rest Api Academic']
+  Entry 2:
+    Title:           'Amazon Clone / Tic-Tac-Toe'
+    Year:            '2023'
+    Techs:           ['Java', 'Html5', 'Css3 / Java']
+
+CERTIFICATIONS:
+  Entry 0:
+    Name:            'Front-End Web Developer'
+    Issuer:          'Infosys Springboard'
+    Issue Date:      'March 2025'
+    Expiry Date:     ''
+    Credential ID:   ''
+  Entry 1:
+    Name:            'Responsive Web Design'
+    Issuer:          'freeCodeCamp'
+    Issue Date:      'December 2023'
+    Expiry Date:     ''
+    Credential ID:   ''
+
+

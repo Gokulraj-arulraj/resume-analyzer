@@ -1,0 +1,66 @@
+
+========================================
+FILE: Simple Professional CV Resume.pdf
+========================================
+EDUCATION LINES:
+B.Tech Computer Science and Business Systems
+Sri Manakula Vinayager Engineering College              -  8.5 CGPA
+Batch: 2022 - 2026
+SSLC
+Petit Seminaire Higher Secondary School                            -  60.4%
+HSLC
+Petit Seminaire Higher Secondary School                             -  73.0%
+CERTIFICATIONS LINES:
+PEGA Certified System Architect
+(PCSA 24)
+NPTEL- Database Management
+Systems
+NPTEL- Joy Of Python
+
+========================================
+FILE: Gokulraj.pdf
+========================================
+EDUCATION LINES:
+B.Tech — Computer Science & Business Systems  |  Sri Manakula Vinayagar Engineering College, Puducherry
+CGPA: 7.57 / 10  |  May 2026
+A D D I T I O N A L C E R T I F I C A T I O N
+Data Science  |  Boston Institute of Analytics (Ongoing)
+May 2026 – Present
+▪ Pursuing a comprehensive 4-month Data Science Engineering certification, covering Python programming, SQL, Excel, data structures,
+NumPy, Pandas, statistics, and data visualization.
+▪ Successfully completed the first month of the curriculum, including Advanced Excel, SQL querying, Python fundamentals, loops, functions,
+error handling, lists, tuples, dictionaries, sets, NumPy, Pandas, and statistical analysis.
+▪ Developing practical skills in data preprocessing, exploratory data analysis (EDA), statistical modeling, and Python-based data manipulation
+through hands-on exercises and real-world datasets.
+CERTIFICATIONS LINES:
+
+========================================
+FILE: Gokulraj.docx
+========================================
+EDUCATION LINES:
+B.Tech — Computer Science & Business Systems  |  Sri Manakula Vinayagar Engineering College, Puducherry	CGPA: 7.57 / 10  |  May 2026
+ADDITIONAL CERTIFICATION
+Data Science  |  Boston Institute of Analytics (Ongoing)	May 2026 – Present
+Pursuing a comprehensive 4-month Data Science Engineering certification, covering Python programming, SQL, Excel, data structures, NumPy, Pandas, statistics, and data visualization.
+Successfully completed the first month of the curriculum, including Advanced Excel, SQL querying, Python fundamentals, loops, functions, error handling, lists, tuples, dictionaries, sets, NumPy, Pandas, and statistical analysis.
+Developing practical skills in data preprocessing, exploratory data analysis (EDA), statistical modeling, and Python-based data manipulation through hands-on exercises and real-world datasets.
+CERTIFICATIONS LINES:
+
+========================================
+FILE: Kailasanathan_Resume_Final.pdf
+========================================
+EDUCATION LINES:
+B.Tech — Computer Science & Business Systems  |  Sri Manakula Vinayagar Engineering College, Puducherry
+CGPA: 8.82 / 10  |  May 2026
+CERTIFICATIONS LINES:
+▪ Front-End Web Developer  —  Infosys Springboard  (March 2025)
+▪ Responsive Web Design  —  freeCodeCamp  (December 2023)
+
+========================================
+FILE: Kailasanathan_Resume.docx
+========================================
+EDUCATION LINES:
+B.Tech — Computer Science & Business Systems  |  Sri Manakula Vinayagar Engineering College, Puducherry	CGPA: 8.82 / 10  |  May 2026
+CERTIFICATIONS LINES:
+Front-End Web Developer  —  Infosys Springboard  (March 2025)
+Responsive Web Design  —  freeCodeCamp  (December 2023)
