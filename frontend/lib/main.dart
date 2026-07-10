@@ -9,6 +9,7 @@ import 'screens/resume_detail_screen.dart';
 import 'screens/role_screen.dart';
 import 'screens/candidate_detail_screen.dart';
 import 'screens/search_screen.dart';
+import 'screens/job_match_screen.dart';
 import 'utils/constants.dart';
 
 void main() {
@@ -57,6 +58,10 @@ final _router = GoRouter(
     GoRoute(
       path: '/search',
       builder: (context, state) => const SearchScreen(),
+    ),
+    GoRoute(
+      path: '/job-match',
+      builder: (context, state) => const JobMatchScreen(),
     ),
   ],
   // Redirect unknown routes to dashboard

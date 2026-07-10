@@ -1,0 +1,30 @@
+
+    if (_singleReport != null) {
+      return _buildSingleReportView(_singleCandidateName!, _singleReport!);
+    }
+
+    if (_compareResults.isNotEmpty) {
+      return _buildCompareAllView();
+    }
+
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppColors.primaryGlow,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.rocket_launch_rounded, color: AppColors.primaryLight, size: 40),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'Ready to Analyze Compatibility',
+            style: GoogleFonts.inter(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Select a candidate or compare all to evaluate fit percentages',
+            style: GoogleFonts.inter(color: AppColors.textSecondary, fontSize: 12),

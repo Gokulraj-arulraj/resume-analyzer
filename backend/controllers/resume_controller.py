@@ -200,6 +200,14 @@ def upload_resume(file: FileStorage) -> dict:
         result = resumes_col.insert_one(doc)
         inserted_id = str(result.inserted_id)
         logger.info("[CONTROLLER] Inserted resume %s (_id=%s)", resume_id, inserted_id)
+        
+        # Trigger automatic semantic matching against roles
+        try:
+            from controllers.role_controller import evaluate_and_save_role_matches_for_resume
+            evaluate_and_save_role_matches_for_resume(resume_id)
+        except Exception as r_exc:
+            logger.error("[CONTROLLER] Automatic role match computation failed for resume_id=%s: %s", resume_id, r_exc)
+            
     except Exception as exc:  # noqa: BLE001
         # Remove saved file if DB insert fails to keep state consistent
         try:

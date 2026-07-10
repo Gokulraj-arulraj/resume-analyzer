@@ -34,6 +34,7 @@ from routes.candidate import candidate_bp
 from routes.search import search_bp
 from routes.download import download_bp
 from routes.dashboard import dashboard_bp
+from routes.job_match import job_match_bp
 
 logging.basicConfig(
     level=logging.INFO,
@@ -62,11 +63,14 @@ def create_app() -> Flask:
 
     # Phase 3: ATS Scoring Engine
     app.register_blueprint(ats_bp,       url_prefix="/api/ats")
+    
+    # Job Match Engine
+    app.register_blueprint(job_match_bp, url_prefix="/api/job-match")
 
     # Future phases (stubs remain active for routing):
     app.register_blueprint(analyze_bp,   url_prefix="/analyze")
     app.register_blueprint(questions_bp, url_prefix="/questions")
-    app.register_blueprint(roles_bp,     url_prefix="/roles")
+    app.register_blueprint(roles_bp,     url_prefix="/api/roles")
     app.register_blueprint(candidate_bp, url_prefix="/candidate")
     app.register_blueprint(search_bp,    url_prefix="/search")
     app.register_blueprint(download_bp,  url_prefix="/download")

@@ -42,6 +42,7 @@ dependencies:
 
   # Open URLs in new tab (resume preview/download)
   url_launcher: ^6.3.1
+  pdf: ^3.13.0
 
 dev_dependencies:
   flutter_test:

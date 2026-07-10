@@ -16,6 +16,7 @@ import '../services/api_service.dart';
 import '../theme/app_theme.dart';
 import 'dart:convert';
 import '../widgets/sidebar_widget.dart';
+import '../utils/responsive_layout.dart';
 
 // ─── Section label mapping ─────────────────────────────────────────────────────
 const _sectionLabels = {
@@ -204,7 +205,7 @@ class _ResumeDetailScreenState extends State<ResumeDetailScreen>
 
   @override
   Widget build(BuildContext context) {
-    return AppShell(
+    return ResponsiveScaffold(
       selectedIndex: 2,
       child: FutureBuilder<ResumeModel>(
         future: _future,
@@ -251,6 +252,133 @@ class _ResumeDetailScreenState extends State<ResumeDetailScreen>
   }
 
   Widget _buildDetail(ResumeModel r) {
+    final isMobile = ResponsiveBreakpoints.isMobile(context) || ResponsiveBreakpoints.isTablet(context);
+
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Left panel: tab bar
+          Expanded(
+            flex: 6,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Back button + Header
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildBackButton(),
+                      const SizedBox(height: 12),
+                      _buildProfileHeader(r),
+                      const SizedBox(height: 12),
+                    ],
+                  ),
+                ),
+                // Tab bar
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  decoration: const BoxDecoration(
+                    border: Border(bottom: BorderSide(color: AppColors.divider, width: 1)),
+                  ),
+                  child: TabBar(
+                    controller: _tabController,
+                    labelColor: AppColors.primaryLight,
+                    unselectedLabelColor: AppColors.textMuted,
+                    indicatorColor: AppColors.primary,
+                    indicatorWeight: 2,
+                    labelStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 13),
+                    unselectedLabelStyle: GoogleFonts.inter(fontWeight: FontWeight.w400, fontSize: 13),
+                    tabs: const [
+                      Tab(icon: Icon(Icons.person_rounded, size: 16), text: 'Details'),
+                      Tab(icon: Icon(Icons.analytics_rounded, size: 16), text: 'ATS Analysis'),
+                      Tab(icon: Icon(Icons.auto_awesome_rounded, size: 16), text: 'AI Analysis'),
+                    ],
+                  ),
+                ),
+                // Tab views
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabController,
+                    children: [
+                      _buildDetailsTab(r),
+                      _buildAtsTab(),
+                      _buildAiAnalysisTab(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(color: AppColors.divider, height: 1),
+          // Right panel: Preview
+          Expanded(
+            flex: 4,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Container(
+                    margin: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.cardBorder),
+                    ),
+                    clipBehavior: Clip.hardEdge,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                          decoration: const BoxDecoration(
+                            border: Border(bottom: BorderSide(color: AppColors.divider)),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.preview_rounded, size: 18, color: AppColors.primaryLight),
+                              const SizedBox(width: 10),
+                              Text(
+                                'Resume Preview',
+                                style: GoogleFonts.inter(
+                                  color: AppColors.textPrimary,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const Spacer(),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryGlow,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  r.fileType.toUpperCase(),
+                                  style: GoogleFonts.inter(
+                                    color: AppColors.primaryLight,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Expanded(child: _buildFileViewer(r)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2170,81 +2298,7 @@ class _ResumeDetailScreenState extends State<ResumeDetailScreen>
     }
   }
 
-  Widget _listItem({
-    required IconData icon,
-    required String title,
-    String? subtitle,
-    String? badge,
-    List<String> details = const [],
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              color: AppColors.primaryGlow,
-              borderRadius: BorderRadius.circular(7),
-            ),
-            child: Icon(icon, size: 14, color: AppColors.primaryLight),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: GoogleFonts.inter(
-                          color: AppColors.textPrimary,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    if (badge != null) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryGlow,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(badge,
-                            style: GoogleFonts.inter(
-                                color: AppColors.primaryLight, fontSize: 10)),
-                      ),
-                    ],
-                  ],
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
-                  Text(subtitle,
-                      style: GoogleFonts.inter(
-                          color: AppColors.textSecondary, fontSize: 12)),
-                ],
-                ...details.map((d) => Padding(
-                      padding: const EdgeInsets.only(top: 3),
-                      child: Text(
-                        '• $d',
-                        style: GoogleFonts.inter(
-                            color: AppColors.textMuted, fontSize: 11),
-                      ),
-                    )),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   Widget _statusBadge(String status) {
     final isOk = status == 'parsed';

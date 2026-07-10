@@ -1,17 +1,14 @@
-/// resumes_screen.dart - Displays all uploaded resumes in a responsive grid.
-/// Features: loading shimmer, empty state, candidate cards with View/Delete.
-library;
-
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:dio/dio.dart';
 
-import '../models/resume_model.dart';
 import '../services/api_service.dart';
+import '../models/resume_model.dart';
 import '../theme/app_theme.dart';
 import '../widgets/sidebar_widget.dart';
+import '../utils/responsive_layout.dart';
 
 class ResumesScreen extends StatefulWidget {
   const ResumesScreen({super.key});
@@ -87,55 +84,39 @@ class _ResumesScreenState extends State<ResumesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return AppShell(
-      selectedIndex: 2,
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(),
-            const SizedBox(height: 24),
-            Expanded(child: _buildBody()),
-          ],
+    return ResponsiveScaffold(
+      selectedIndex: 1,
+      child: SingleChildScrollView(
+        child: ResponsivePageWrapper(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ResponsiveHeader(
+                title: 'Uploaded Resumes',
+                subtitle: 'All parsed resumes from the database',
+                action: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: () => context.go('/upload'),
+                      icon: const Icon(Icons.upload_rounded, size: 18),
+                      label: const Text('Upload More'),
+                    ),
+                    const SizedBox(width: 10),
+                    IconButton(
+                      onPressed: _refresh,
+                      icon: const Icon(Icons.refresh_rounded, color: AppColors.textSecondary),
+                      tooltip: 'Refresh',
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              _buildBody(),
+            ],
+          ),
         ),
       ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Row(
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Uploaded Resumes',
-              style: GoogleFonts.inter(
-                color: AppColors.textPrimary,
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            Text(
-              'All parsed resumes from the database',
-              style: GoogleFonts.inter(color: AppColors.textSecondary, fontSize: 14),
-            ),
-          ],
-        ),
-        const Spacer(),
-        ElevatedButton.icon(
-          onPressed: () => context.go('/upload'),
-          icon: const Icon(Icons.upload_rounded, size: 18),
-          label: const Text('Upload More'),
-        ),
-        const SizedBox(width: 10),
-        IconButton(
-          onPressed: _refresh,
-          icon: const Icon(Icons.refresh_rounded, color: AppColors.textSecondary),
-          tooltip: 'Refresh',
-        ),
-      ],
     );
   }
 
@@ -157,28 +138,16 @@ class _ResumesScreenState extends State<ResumesScreen> {
   }
 
   Widget _buildGrid(List<ResumeModel> resumes) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final crossAxisCount = constraints.maxWidth > 1200
-            ? 3
-            : constraints.maxWidth > 750
-                ? 2
-                : 1;
-        return GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            childAspectRatio: 1.55,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-          ),
-          itemCount: resumes.length,
-          itemBuilder: (_, i) => _ResumeCard(
-            resume: resumes[i],
-            onView: () => context.go('/resume/${resumes[i].resumeId}'),
-            onDelete: () => _delete(resumes[i]),
-          ),
-        );
-      },
+    return ResponsiveGrid(
+      mobileCrossAxisCount: 1,
+      tabletCrossAxisCount: 2,
+      desktopCrossAxisCount: 3,
+      largeDesktopCrossAxisCount: 3,
+      children: resumes.map((resume) => _ResumeCard(
+        resume: resume,
+        onView: () => context.go('/resume/${resume.resumeId}'),
+        onDelete: () => _delete(resume),
+      )).toList(),
     );
   }
 
@@ -186,20 +155,18 @@ class _ResumesScreenState extends State<ResumesScreen> {
     return Shimmer.fromColors(
       baseColor: AppColors.card,
       highlightColor: AppColors.cardBorder,
-      child: GridView.builder(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          childAspectRatio: 1.55,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-        ),
-        itemCount: 6,
-        itemBuilder: (_, __) => Container(
+      child: ResponsiveGrid(
+        mobileCrossAxisCount: 1,
+        tabletCrossAxisCount: 2,
+        desktopCrossAxisCount: 3,
+        largeDesktopCrossAxisCount: 3,
+        children: List.generate(6, (i) => Container(
+          height: 180,
           decoration: BoxDecoration(
             color: AppColors.card,
             borderRadius: BorderRadius.circular(16),
           ),
-        ),
+        )),
       ),
     );
   }
@@ -390,7 +357,7 @@ class _ResumeCardState extends State<_ResumeCard> {
               _infoRow(Icons.phone_rounded, r.phone.isNotEmpty ? r.phone : '—'),
               const SizedBox(height: 6),
               _infoRow(Icons.calendar_today_rounded, _formatDate(r.uploadedAt)),
-              const Spacer(),
+              const SizedBox(height: 16),
               const Divider(color: AppColors.divider, height: 1),
               const SizedBox(height: 12),
               // File name

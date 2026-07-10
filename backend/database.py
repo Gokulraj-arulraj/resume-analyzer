@@ -102,16 +102,38 @@ candidates_col           = db["candidates"]
 role_matches_col         = db["role_matches"]
 interview_questions_col  = db["interview_questions"]
 ats_reports_col          = db["ats_reports"]
+job_matches_col          = db["job_matches"]
+job_roles_col            = db["job_roles"]
 
 # ─── Ensure indexes exist ─────────────────────────────────────────────────────
 
 def _ensure_indexes() -> None:
-    """Create indexes required for Phase 2 queries if they do not exist."""
+    """Create indexes required for Phase 2 and 3 queries if they do not exist."""
     try:
         resumes_col.create_index("resume_id", unique=True, background=True)
         resumes_col.create_index("uploaded_at",              background=True)
         resumes_col.create_index("status",                   background=True)
-        logger.info("[DB] Indexes verified on 'resumes' collection.")
+        
+        # Compound index for fast matching cache lookup
+        job_matches_col.create_index(
+            [("resume_id", 1), ("job_description_hash", 1)],
+            unique=True,
+            background=True
+        )
+        
+        # Job roles and role matches indexes
+        try:
+            job_roles_col.drop_index("role_id_1")
+        except Exception:
+            pass
+
+        role_matches_col.create_index(
+            [("resume_id", 1), ("role_id", 1)],
+            unique=True,
+            background=True
+        )
+        
+        logger.info("[DB] Indexes verified on 'resumes', 'job_matches', and 'role_matches' collections.")
     except Exception as exc:  # noqa: BLE001
         logger.warning("[DB] Could not create indexes: %s", exc)
 

@@ -34,4 +34,5 @@ class AppConstants {
   static const String routeRole        = '/role/:roleId';
   static const String routeCandidate   = '/candidate/:resumeId';
   static const String routeSearch      = '/search';
+  static const String routeJobMatch    = '/job-match';
 }

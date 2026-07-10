@@ -122,14 +122,29 @@ class ApiService {
   }
 
   // ── Roles ─────────────────────────────────────────────────────────────────
-  Future<List<dynamic>> getAllRoles() async {
-    final res = await _dio.get('/roles/');
-    return (res.data['data'] ?? []) as List<dynamic>;
+  Future<List<dynamic>> getJobRoles() async {
+    final res = await _dio.get('/api/roles/');
+    return (res.data['roles'] ?? []) as List<dynamic>;
   }
 
-  Future<List<dynamic>> getCandidatesByRole(String roleId) async {
-    final res = await _dio.get('/roles/$roleId');
-    return (res.data['data'] ?? []) as List<dynamic>;
+  Future<Map<String, dynamic>> createJobRole(Map<String, dynamic> data) async {
+    final res = await _dio.post('/api/roles/', data: data);
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> updateJobRole(String roleId, Map<String, dynamic> data) async {
+    final res = await _dio.put('/api/roles/$roleId', data: data);
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<void> deleteJobRole(String roleId) async {
+    await _dio.delete('/api/roles/$roleId');
+  }
+
+  Future<List<String>> getSkillSuggestions(String query) async {
+    final res = await _dio.get('/api/roles/suggest-skills', queryParameters: {'query': query});
+    final suggestions = (res.data['suggestions'] ?? []) as List<dynamic>;
+    return suggestions.map((s) => s.toString()).toList();
   }
 
   // ── ATS Scoring Engine (Phase 3) ─────────────────────────────────────────
@@ -163,6 +178,16 @@ class ApiService {
   /// Force fresh AI recalculation (POST).
   Future<Map<String, dynamic>> recalculateAiAnalysis(String resumeId) async {
     final res = await _dio.post('/analyze/recalculate/$resumeId');
+    return res.data as Map<String, dynamic>;
+  }
+
+  // ── Job Description Matching (Phase 4) ───────────────────────────────────
+  
+  /// Match resume against a job description.
+  Future<Map<String, dynamic>> matchJobDescription(String resumeId, String jobDescription) async {
+    final res = await _dio.post('/api/job-match/$resumeId', data: {
+      'job_description': jobDescription,
+    });
     return res.data as Map<String, dynamic>;
   }
 

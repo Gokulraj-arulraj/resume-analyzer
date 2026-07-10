@@ -1,0 +1,4 @@
+﻿Analyzing frontend...                                           
+
+   info - 'dart:html' is deprecated and shouldn't be used. Use package:web and dart:js_interop instead. Try replacing the use of the deprecated member with the replacement - lib\screens\job_match_screen.dart:1:1 - deprecated_member_use
+warning - The value of the local variable 'anchor' isn't used. Try removing the variable or using it - lib\screens\job_match_screen.dart:210:13 - unused_local_variable

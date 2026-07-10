@@ -8,7 +8,7 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppShell(
-      selectedIndex: 4,
+      selectedIndex: 2,
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
